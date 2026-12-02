@@ -10,6 +10,8 @@ env:
   AZURE_FUNCTIONAPP_NAME: ${{ vars.AZURE_FUNCTIONAPP_NAME }}   # set in repo Settings > Variables
   PACKAGE_PATH: backend
   PYTHON_VERSION: "3.11"
+  # deploy steps run only once the publish-profile secret has been added
+  HAS_PUBLISH_PROFILE: ${{ secrets.AZURE_FUNCTIONAPP_PUBLISH_PROFILE != '' }}
 
 jobs:
   build-and-deploy:
@@ -28,9 +30,11 @@ jobs:
           cd backend && python -m pytest -q tests
 
       - name: Install packages into deployment folder
+        if: env.HAS_PUBLISH_PROFILE == 'true'
         run: pip install -r backend/requirements.txt --target="backend/.python_packages/lib/site-packages"
 
       - name: Deploy to Azure Functions
+        if: env.HAS_PUBLISH_PROFILE == 'true'
         uses: Azure/functions-action@v1
         with:
           app-name: ${{ env.AZURE_FUNCTIONAPP_NAME }}

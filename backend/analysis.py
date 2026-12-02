@@ -135,7 +135,8 @@ def get_clusters(df_all: pd.DataFrame, diet: str | None, k: int = 3) -> dict:
     for i in range(k):
         p, c, f = centroids[i]
         # label by the macro that is furthest above the dataset average (z-score)
-        dominant = ["High-protein", "High-carb", "High-fat"][int(np.argmax(cz[i]))]
+        names = ["protein", "carb", "fat"]
+        dominant = f"High-{names[int(np.argmax(cz[i]))]}, low-{names[int(np.argmin(cz[i]))]}"
         members = df[labels == i]
         clusters.append({
             "cluster": i + 1,
