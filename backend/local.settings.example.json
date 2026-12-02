@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AZURE_STORAGE_CONNECTION_STRING": "<paste your storage account connection string here - never commit it>",
+    "DATASET_CONTAINER": "datasets",
+    "DATASET_BLOB": "All_Diets.csv"
+  },
+  "Host": { "CORS": "*" }
+}

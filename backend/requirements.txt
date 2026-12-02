@@ -1,0 +1,4 @@
+azure-functions
+azure-storage-blob>=12.19
+pandas>=2.0
+numpy>=1.26
