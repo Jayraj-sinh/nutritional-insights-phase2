@@ -60,6 +60,10 @@ function renderCharts(d) {
 
   const byDiet = {};
   d.scatter_plot.forEach((p) => (byDiet[p.diet] ||= []).push({ x: p.protein, y: p.carbs }));
+  // a few extreme recipes squash the plot; zoom the axes to the 98th percentile
+  const p98 = (vals) => { const s = [...vals].sort((a, b) => a - b); return Math.ceil(s[Math.floor(s.length * 0.98)] || 0); };
+  const xMax = p98(d.scatter_plot.map((p) => p.protein));
+  const yMax = p98(d.scatter_plot.map((p) => p.carbs));
   drawChart("scatterChart", {
     type: "scatter",
     data: {
@@ -70,7 +74,10 @@ function renderCharts(d) {
     options: {
       maintainAspectRatio: false,
       plugins: { legend: { labels: { boxWidth: 10 } } },
-      scales: { x: { title: { display: true, text: "Protein (g)" } }, y: { title: { display: true, text: "Carbs (g)" } } },
+      scales: {
+        x: { min: 0, max: xMax || undefined, title: { display: true, text: "Protein (g)" } },
+        y: { min: 0, max: yMax || undefined, title: { display: true, text: "Carbs (g) – axes cut at 98th percentile" } },
+      },
     },
   });
 
