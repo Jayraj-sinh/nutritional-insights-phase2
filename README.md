@@ -19,8 +19,8 @@ Browser ──► Azure Static Web App (frontend/)  ──fetch──►  Azure 
 ## Live links
 | Item | URL |
 |---|---|
-| Dashboard (Static Web App) | `https://<your-swa>.azurestaticapps.net` |
-| Function endpoint | `https://<your-function-app>.azurewebsites.net/api/insights` |
+| Dashboard (Static Web App) | https://agreeable-stone-01f70541e.3.azurestaticapps.net |
+| Function endpoint | https://diet-insights-func-jg1201.azurewebsites.net/api/insights |
 
 ## Repository layout
 ```
@@ -44,7 +44,14 @@ frontend/           Static dashboard (HTML/CSS/JS + Chart.js)
 Every response includes `metadata.execution_time_ms`, data source, and timestamps. The dashboard shows these.
 
 ## Deploy (Azure CLI)
-Pick globally unique names and keep them consistent.
+The quickest way is the script used for this deployment, run from Azure Cloud Shell:
+
+```bash
+git clone https://github.com/Jayraj-sinh/nutritional-insights-phase2 && cd nutritional-insights-phase2
+bash scripts/deploy-azure.sh
+```
+
+The same steps by hand (pick globally unique names and keep them consistent):
 
 ```bash
 RG=diet-analysis-rg
